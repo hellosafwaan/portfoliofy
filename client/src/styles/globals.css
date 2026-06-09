@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Graphik';
+  src: url('/fonts/Graphik-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Graphik';
+  src: url('/fonts/Graphik-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Signifier';
+  src: url('/fonts/Signifier-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Signifier';
+  src: url('/fonts/Signifier-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DiatypeMono';
+  src: url('/fonts/DiatypeMono-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-graphik: 'Graphik', sans-serif;
+  --font-signifier: 'Signifier', serif;
+  --font-diatype-mono: 'DiatypeMono', monospace;
+
+  --surface-1: #ffffff;
+  --surface-2: #f4f4f4;
+  --surface-3: #f2f2f2;
+  --surface-card: #ffffff;
+  --content-primary: #111827;
+  --content-secondary: #4b5563;
+  --content-muted: #6b7280;
+  --border-subtle: #f3f4f6;
+  --border-strong: #e5e7eb;
+  --action-primary: #111827;
+  --action-primary-hover: #000000;
+  --action-foreground: #ffffff;
+  --action-danger: #dc2626;
+  --action-danger-hover: #b91c1c;
+  --action-danger-foreground: #ffffff;
+
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --surface-1: #222222;
+  --surface-2: #1f1f1f;
+  --surface-3: #2c2c2c;
+  --surface-card: #1f1f1f;
+  --content-primary: #f3f4f6;
+  --content-secondary: #e5e7eb;
+  --content-muted: #9ca3af;
+  --border-subtle: #333333;
+  --border-strong: #444444;
+  --action-primary: #ffffff;
+  --action-primary-hover: #e5e7eb;
+  --action-foreground: #111827;
+  --action-danger: rgba(220, 38, 38, 0.9);
+  --action-danger-hover: #dc2626;
+  --action-danger-foreground: #ffffff;
+
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body {
+    @apply bg-surface-1 text-content-primary;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Portfolio Themes */
+.theme-default {
+  --theme-bg: #ffffff;
+  --theme-primary: #111827;
+  --theme-secondary: #6b7280;
+  --theme-border: #f3f4f6;
+  --theme-accent: #3b82f6;
+}
+.theme-brutalist {
+  --theme-bg: #b6b6b6;
+  --theme-primary: #000000;
+  --theme-secondary: #555555;
+  --theme-border: #999999;
+  --theme-accent: #000000;
+}
+.theme-swiss {
+  --theme-bg: #e3583d;
+  --theme-primary: #ffffff;
+  --theme-secondary: #ffccc0;
+  --theme-border: #f0816c;
+  --theme-accent: #ffffff;
+}
+.theme-klein {
+  --theme-bg: #1538a7;
+  --theme-primary: #ffffff;
+  --theme-secondary: #9db1f2;
+  --theme-border: #3b5bc2;
+  --theme-accent: #ffffff;
+}
+.theme-red {
+  --theme-bg: #fcf4f0;
+  --theme-primary: #ea5b4d;
+  --theme-secondary: #f3a69e;
+  --theme-border: #fcdbd8;
+  --theme-accent: #ea5b4d;
+}
+.theme-green {
+  --theme-bg: #eff8eb;
+  --theme-primary: #4fa847;
+  --theme-secondary: #a5d89f;
+  --theme-border: #c8eac4;
+  --theme-accent: #4fa847;
+}
+.theme-blue {
+  --theme-bg: #eaf3fa;
+  --theme-primary: #267efb;
+  --theme-secondary: #a0c8fd;
+  --theme-border: #cde2f9;
+  --theme-accent: #267efb;
+}
+
+/* Dark mode overrides — use design-system tokens so updates propagate automatically */
+.dark .theme-default {
+  --theme-bg: var(--surface-1);
+  --theme-primary: var(--content-primary);
+  --theme-secondary: var(--content-muted);
+  --theme-border: var(--border-subtle);
+  --theme-accent: var(--content-primary);
+}
+.dark .theme-brutalist {
+  --theme-bg: var(--surface-2);
+  --theme-primary: var(--content-primary);
+  --theme-secondary: var(--content-secondary);
+  --theme-border: var(--border-strong);
+  --theme-accent: var(--content-primary);
+}
+/* swiss & klein already have dark branded backgrounds — just deepen them slightly */
+.dark .theme-swiss {
+  --theme-bg: #b8402a;
+  --theme-border: #cc5040;
+}
+.dark .theme-klein {
+  --theme-bg: #0e2680;
+  --theme-border: #1a3099;
+}
+/* red/green/blue: neutral dark bg + keep the brand accent colours */
+.dark .theme-red {
+  --theme-bg: var(--surface-1);
+  --theme-border: var(--border-subtle);
+}
+.dark .theme-green {
+  --theme-bg: var(--surface-1);
+  --theme-border: var(--border-subtle);
+}
+.dark .theme-blue {
+  --theme-bg: var(--surface-1);
+  --theme-border: var(--border-subtle);
+}
