@@ -1,0 +1,123 @@
+
+import { useEditor, EditorContent } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import Link from '@tiptap/extension-link';
+import { Button } from './button';
+import { List, ListOrdered, Link as LinkIcon } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useEffect } from 'react';
+
+export function RichTextEditor({
+  content,
+  onChange,
+}: {
+  content: string;
+  onChange: (html: string) => void;
+}) {
+  const editor = useEditor({
+    extensions: [
+      StarterKit.configure({
+        heading: false,
+        bold: false,
+        italic: false,
+        strike: false,
+        code: false,
+        codeBlock: false,
+        blockquote: false,
+        // Disabled because we register @tiptap/extension-link separately below
+        link: false,
+      }),
+      Link.configure({
+        openOnClick: false,
+        HTMLAttributes: {
+          class: 'text-blue-500 underline underline-offset-2',
+        },
+      }),
+    ],
+    content,
+    editorProps: {
+      attributes: {
+        class:
+          'min-h-[120px] w-full rounded-md border border-border-strong bg-surface-card px-3 py-2 text-sm shadow-sm placeholder:text-content-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 prose prose-sm max-w-none',
+      },
+    },
+    onUpdate: ({ editor }) => {
+      onChange(editor.getHTML());
+    },
+  });
+
+  // Re-sync if content changes externally.
+  // Guard against isDestroyed: React 18 Strict Mode tears down and remounts
+  // effects, leaving a destroyed editor instance that crashes on getHTML().
+  useEffect(() => {
+    if (!editor || editor.isDestroyed) return;
+    if (content !== editor.getHTML()) {
+      editor.commands.setContent(content, false);
+    }
+  }, [content, editor]);
+
+  if (!editor) {
+    return null;
+  }
+
+  const setLink = () => {
+    const previousUrl = editor.getAttributes('link').href;
+    const url = window.prompt('URL', previousUrl);
+
+    // cancelled
+    if (url === null) {
+      return;
+    }
+
+    // empty
+    if (url === '') {
+      editor.chain().focus().extendMarkRange('link').unsetLink().run();
+      return;
+    }
+
+    // update link
+    editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
+  };
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-1 rounded-md border border-border-strong bg-surface-2 p-1">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => editor.chain().focus().toggleBulletList().run()}
+          className={cn(
+            'h-8 w-8 p-0',
+            editor.isActive('bulletList') && 'bg-surface-3',
+          )}
+        >
+          <List className="h-4 w-4" />
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => editor.chain().focus().toggleOrderedList().run()}
+          className={cn(
+            'h-8 w-8 p-0',
+            editor.isActive('orderedList') && 'bg-surface-3',
+          )}
+        >
+          <ListOrdered className="h-4 w-4" />
+        </Button>
+        <div className="mx-1 h-4 w-px bg-border" />
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={setLink}
+          className={cn('h-8 w-8 p-0', editor.isActive('link') && 'bg-surface-3')}
+        >
+          <LinkIcon className="h-4 w-4" />
+        </Button>
+      </div>
+      <EditorContent editor={editor} />
+    </div>
+  );
+}
