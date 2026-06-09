@@ -1,0 +1,12 @@
+{
+  "name": "portfoliofy",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter server dev\" \"pnpm --filter client dev\"",
+    "build": "pnpm --filter @portfoliofy/shared build && pnpm --filter server build && pnpm --filter client build",
+    "lint": "pnpm --filter server lint && pnpm --filter client lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
