@@ -1,0 +1,56 @@
+import type { ResumeDataSchemaType } from '@portfoliofy/shared';
+import { ArrowUpRight } from 'lucide-react';
+import { extractUsername, buildContactUrl } from '@/utils/extractUsername';
+
+export function Contact({
+  contacts,
+}: {
+  contacts?: ResumeDataSchemaType['contacts'];
+}) {
+  if (!contacts || contacts.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="mb-12 print:mb-8">
+      <h2
+        className="mb-8 text-sm font-bold text-theme-primary print:mb-4"
+        id="contact-section"
+      >
+        Contact
+      </h2>
+      <div
+        className="flex flex-col gap-8"
+        role="feed"
+        aria-labelledby="contact-section"
+      >
+        {contacts.map((contact) => (
+          <div
+            key={contact.id || contact.platform}
+            className="flex flex-col gap-4 sm:flex-row sm:gap-12 print:mb-6"
+          >
+            {/* Left column: Platform */}
+            <div className="shrink-0 pt-0.5 text-sm text-theme-secondary sm:w-32">
+              {contact.platform}
+            </div>
+
+            {/* Right column: Content */}
+            <div className="flex flex-1 flex-col items-start justify-start">
+              <a
+                href={buildContactUrl(contact.link, contact.platform)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-block text-theme-primary hover:underline"
+              >
+                <span className="text-sm font-semibold">
+                  {extractUsername(contact.link, contact.platform)}
+                  <ArrowUpRight className="relative -top-0.5 ml-1 inline-block h-4 w-4" />
+                </span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
